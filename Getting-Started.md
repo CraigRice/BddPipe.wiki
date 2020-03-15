@@ -1,0 +1,31 @@
+### Add the using statement:
+```C#
+using static BddPipe.Runner;
+```
+
+### Basic example:
+
+```C#
+[Test]
+public void Add_TwoPositiveNumbers_ValueIsCorrect()
+{
+    Scenario()
+        .Given("two numbers", () => new { A = 5, B = 10 })
+        .When("the numbers are summed", setup => setup.A + setup.B)
+        .Then("sum should be as expected", result =>
+        {
+            Assert.AreEqual(15, result);
+        })
+        .Run();
+}
+```
+
+> **Important: Steps must end with a call to .Run() or the result is not evaluated.**
+
+#### Output
+```
+Scenario: Add_TwoPositiveNumbers_ValueIsCorrect
+  Given two numbers [Passed]
+  When the numbers are summed [Passed]
+  Then sum should be as expected [Passed]
+```
