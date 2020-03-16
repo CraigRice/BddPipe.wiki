@@ -3,7 +3,7 @@
 * Map function supports sync or async.
 
 ### v2.1.1
-* Basic Map function on recipes and `Pipe<T>` - sync only.
+* Basic Map function on Recipes and `Pipe<T>` - sync only.
 
 ### v2.1.0
 * Original stack trace of exceptions is preserved.
