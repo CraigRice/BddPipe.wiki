@@ -9,14 +9,14 @@ using static BddPipe.Runner;
 [Test]
 public void Add_TwoPositiveNumbers_ValueIsCorrect()
 {
-    Scenario()
-        .Given("two numbers", () => new { A = 5, B = 10 })
-        .When("the numbers are summed", setup => setup.A + setup.B)
-        .Then("sum should be as expected", result =>
-        {
-            Assert.AreEqual(15, result);
-        })
-        .Run();
+  Scenario()
+    .Given("two numbers", () => new { A = 5, B = 10 })
+    .When("the numbers are summed", setup => setup.A + setup.B)
+    .Then("sum should be as expected", result =>
+    {
+      Assert.AreEqual(15, result);
+    })
+    .Run();
 }
 ```
 
