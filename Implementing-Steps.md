@@ -60,11 +60,17 @@ A list of step functions available:
 #### For Given: ####
 
 ```
+Func<Unit, R>
+Func<Unit, Task<R>>
 Func<R>
 Func<Task<R>>
+Func<Unit, Task>
 Func<Task>
+Action<Unit>
 Action
 ```
+
+Unit is the initial empty starting value.
 
 #### For When, Then, And, But: ####
 
