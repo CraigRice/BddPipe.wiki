@@ -70,7 +70,7 @@ Action<Unit>
 Action
 ```
 
-Unit is the initial empty starting value. The functions with Unit are provided to be consistent with overloads of the other steps.
+`Unit` is the initial empty starting value. The functions with `Unit` are provided to be consistent with overloads of the other steps.
 
 #### For When, Then, And, But: ####
 
