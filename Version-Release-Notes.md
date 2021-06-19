@@ -3,6 +3,7 @@
 * Exception preserves stack trace and rethrows via `ExceptionDispatchInfo` instead of the exception's `InternalPreserveStackTrace` method.
 * Add overloads to 'Given' steps to improve extensibility.
 * 'But' steps are included in recipe functions.
+* 'When' steps have recipe methods.
 
 ### v2.2.0
 * Map for Recipes and `Pipe<T>` runs as if part of previous step.
