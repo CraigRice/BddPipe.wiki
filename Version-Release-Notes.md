@@ -1,6 +1,6 @@
 ### v2.3.0
 * Recipe function overloads with `RecipeStep<T>` and `RecipeStep<T, R>` delegate arguments.
-* Exception preserves stack trace and rethrows via `ExceptionDispatchInfo` instead of the exception's `InternalPreserveStackTrace` function.
+* Exception preserves stack trace and rethrows via `ExceptionDispatchInfo` instead of the exception's `InternalPreserveStackTrace` method.
 * Add overloads to 'Given' steps to improve extensibility.
 * 'But' steps are included in recipe functions.
 * 'When' steps have recipe functions.
