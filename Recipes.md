@@ -158,9 +158,9 @@ Recipes can have parameters - they are just methods that produce a recipe functi
 public void Login_CorrectUserNameInvalidPassword_Error()
 {
   Scenario()
-    .GivenRecipe(Recipes.GivenNewUserContext())
-    .AndRecipe(Recipes.AndSignUp())
-    .AndRecipe(Recipes.AndSignUpVerified())
+    .GivenRecipe(GivenNewUserContext())
+    .AndRecipe(AndSignUp())
+    .AndRecipe(AndSignUpVerified())
     .When("Login is called with the signed up email and an INVALID password", async scenarioInfo =>
     {
         var request = new LoginRequest(scenarioInfo.EmailAddress, "invalidpassword");
@@ -193,6 +193,6 @@ If you wish to ensure steps are not called out of order, one approach is via Req
 ```
 public static void Require(Func<bool> predicate, [CallerMemberName] string caller = null)
 {
-  if (!predicate()) Assert.Inconclusive($"Pre-requisite expected for {caller ?? "test setup"}");
+  if (!predicate()) { Assert.Inconclusive($"Pre-requisite expected for {caller ?? "test setup"}"); }
 }
 ```
