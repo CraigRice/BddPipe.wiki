@@ -35,12 +35,12 @@ If running steps to setup the test, you could have many of the following kind of
 have a test setup context (in this example named ScenarioInfo):
 ```
 public static RecipeStep<ScenarioInfo> ScenarioStepOne() =>
-	recipe =>
-		recipe.Step("scenario step one", scenarioInfo =>
-		{
-			// do some setup
-			//scenarioInfo.Setup = ...
-		});
+  recipe =>
+    recipe.Step("scenario step one", scenarioInfo =>
+    {
+      // do some setup
+      //scenarioInfo.Setup = ...
+    });
 ```
 #### Add a using static for Recipes: ####
 Here are two recipes which are defined in the static class TestRecipes
@@ -78,17 +78,17 @@ public static class Recipes
 #### Equivalent example with RecipeStep ####
 ```
 public static RecipeStep<Scenario, ScenarioInfo> WithNewUserContext() =>
-	recipe =>
-		recipe.Step("a new user context",
-			() => new ScenarioInfo(/* with a new user context */)
-		);
+  recipe =>
+    recipe.Step("a new user context",
+      () => new ScenarioInfo(/* with a new user context */)
+    );
 
 public static RecipeStep<ScenarioInfo> WithSignUp() =>
-	recipe =>
-		recipe.Step("the user signs up with a chosen email and password", async scenarioInfo =>
-		{
-			// sign up the user with scenarioInfo.UserContext
-		});
+  recipe =>
+    recipe.Step("the user signs up with a chosen email and password", async scenarioInfo =>
+    {
+      // sign up the user with scenarioInfo.UserContext
+    });
 
 ```
 #### Creating test context without using a step ####
@@ -97,15 +97,15 @@ A function such as this could get it created while still allowing the initial re
 
 ```
 public static RecipeStep<Scenario, ScenarioInfo> WithSetup(RecipeStep<ScenarioInfo> initialStep) =>
-	recipe =>
-		initialStep(recipe.Map(scenario => new ScenarioInfo()));
+  recipe =>
+    initialStep(recipe.Map(scenario => new ScenarioInfo()));
 ```
 
 In the test the implementation would be:
 ```				
 Scenario()
-	.GivenRecipe(WithSetup(ScenarioStepOne()))
-	.AndRecipe(ScenarioStepTwo())
+  .GivenRecipe(WithSetup(ScenarioStepOne()))
+  .AndRecipe(ScenarioStepTwo())
 ```
 ```
 Scenario: Example
