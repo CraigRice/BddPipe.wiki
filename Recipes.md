@@ -57,7 +57,7 @@ If `using static TestRecipes;` is used, the Recipes prefix can be dropped:
 ```
 
 ### Example ###
-In this example a ScenarioInfo object keeps track of what is set up and is also later available back in the test.
+In this example a custom ScenarioInfo object keeps track of what is set up and is also later available back in the test.
 ```
 public static class Recipes
 {
