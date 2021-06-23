@@ -75,6 +75,22 @@ public static class Recipes
       });
 }
 ```
+#### Equivalent example with RecipeStep ####
+```
+public static RecipeStep<Scenario, ScenarioInfo> WithNewUserContext() =>
+	recipe =>
+		recipe.Step("a new user context",
+			() => new ScenarioInfo(/* with a new user context */)
+		);
+
+public static RecipeStep<ScenarioInfo> WithSignUp() =>
+	recipe =>
+		recipe.Step("the user signs up with a chosen email and password", async scenarioInfo =>
+		{
+			// sign up the user with scenarioInfo.UserContext
+		});
+
+```
 #### Creating test context without using a step ####
 Immediately after a call to Scenario() using GivenRecipe() it would not be ideal to use the given step solely to create ScenarioInfo.
 A function such as this could get it created while still allowing the initial recipe step to plug in.
