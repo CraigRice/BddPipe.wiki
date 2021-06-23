@@ -13,26 +13,50 @@ This allows for:
 using BddPipe.Recipe;
 ```
 #### Call the Recipe methods ####
-Here are two recipes which are defined in the static class Recipes
 ```
-Scenario()
-  .GivenRecipe(Recipes.GivenNewUserContext())
-  .AndRecipe(Recipes.AndSignUp())
-  .When("... continue as normal ...", scenarioInfo => {})
+GivenRecipe (this is immediately after Scenario())
+AndRecipe
+ButRecipe
+WhenRecipe
+ThenRecipe
+```
+Each recipe function has three overloads:
+* Recipes that implement `Func<Pipe<T>, Pipe<R>>`
+* Recipes that implement `RecipeStep<T, R>`
+* Recipes that implement `RecipeStep<T>` (the same as `RecipeStep<T, T>`)
+
+The `RecipeStep<T, R>` and `RecipeStep<T>` overloads are for single steps that are pluggable into any of the recipe functions and are made to not be aware of the step type they will be used for. The step type is decided by the recipe function using it.
+
+The `Func<Pipe<T>, Pipe<R>>` overload gives a `Pipe<T>`. This gives the function the ability to call anything that is normally available as a step and also benefits by being able to compose other recipe steps (of any step type) within this function.
+
+### Creating Recipe functions ###
+
+If running steps to setup the test, you could have many of the following kind of steps that
+have a test setup context (in this example named ScenarioInfo):
+```
+public static RecipeStep<ScenarioInfo> ScenarioStepOne() =>
+	recipe =>
+		recipe.Step("scenario step one", scenarioInfo =>
+		{
+			// do some setup
+			//scenarioInfo.Setup = ...
+		});
 ```
 #### Add a using static for Recipes: ####
-If `using static Recipes;` is used, the Recipes prefix can be dropped:
+Here are two recipes which are defined in the static class TestRecipes
+```
+Scenario()
+  .GivenRecipe(TestRecipes.GivenNewUserContext())
+  .AndRecipe(TestRecipes.AndSignUp())
+  .When("... continue as normal ...", scenarioInfo => {})
+```
+If `using static TestRecipes;` is used, the Recipes prefix can be dropped:
 ```
 .GivenRecipe(GivenNewUserContext())
 .AndRecipe(AndSignUp())
 ```
 
-### Creating Recipe functions ###
-
-Recipes take functions of the following signatures:
-* `Func<Scenario, Pipe<R>>` for GivenRecipe
-* `Func<Pipe<T>, Pipe<R>>` for AndRecipe, ThenRecipe
-
+### Example ###
 In this example a ScenarioInfo object keeps track of what is set up and is also later available back in the test.
 ```
 public static class Recipes
@@ -51,6 +75,28 @@ public static class Recipes
       });
 }
 ```
+#### Creating test context without using a step ####
+Immediately after a call to Scenario() using GivenRecipe() it would not be ideal to use the given step solely to create ScenarioInfo.
+A function such as this could get it created while still allowing the initial recipe step to plug in.
+
+```
+public static RecipeStep<Scenario, ScenarioInfo> WithSetup(RecipeStep<ScenarioInfo> initialStep) =>
+	recipe =>
+		initialStep(recipe.Map(scenario => new ScenarioInfo()));
+```
+
+In the test the implementation would be:
+```				
+Scenario()
+	.GivenRecipe(WithSetup(ScenarioStepOne()))
+	.AndRecipe(ScenarioStepTwo())
+```
+```
+Scenario: Example
+  Given scenario step one [Passed]
+	And scenario step two [Passed]
+```
+
 ### Recipe Composition ###
 Just as Recipes can be used in a test method, they can also be used to make _a single Recipe step_ that is _composed of other Recipe steps_.
 
