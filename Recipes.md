@@ -25,9 +25,9 @@ Each recipe function has three overloads:
 * Recipes that implement `RecipeStep<T, R>`
 * Recipes that implement `RecipeStep<T>` (the same as `RecipeStep<T, T>`)
 
-The `RecipeStep<T, R>` and `RecipeStep<T>` overloads are for single steps that are pluggable into any of the recipe functions and are made to not be aware of the step type they will be used for. The step type is decided by the recipe function using it.
+The `RecipeStep<T, R>` and `RecipeStep<T>` overloads are for single steps that are pluggable into any of the recipe functions and are made to not be aware of the step type they will be used for. The step type is decided by the recipe function using it. This is also the best way to compose other recipe steps (of any step type) within this function as the entire set of steps can be also plugged into any step type.
 
-The `Func<Pipe<T>, Pipe<R>>` overload gives a `Pipe<T>`. This gives the function the ability to call anything that is normally available as a step and also benefits by being able to compose other recipe steps (of any step type) within this function.
+The `Func<Pipe<T>, Pipe<R>>` overload gives a `Pipe<T>`. This gives the function the ability to call anything that is normally available starting with the last `Pipe<T>` instance.
 
 ### Creating Recipe functions ###
 
@@ -57,30 +57,11 @@ If `using static TestRecipes;` is used, the Recipes prefix can be dropped:
 ```
 
 ### Example ###
-In this example a custom ScenarioInfo object keeps track of what is set up and is also later available back in the test.
-```
-public static class Recipes
-{
-  public static Func<Scenario, Pipe<ScenarioInfo>> GivenNewUserContext() =>
-    scenario =>
-      scenario.Given("a new user context", 
-        () => new ScenarioInfo(/* with a new user context */)
-      );
-
-  public static Func<Pipe<ScenarioInfo>, Pipe<ScenarioInfo>> AndSignUp() =>
-    pipe =>
-      pipe.And("the user signs up with a chosen email and password", async scenarioInfo =>
-      {
-        // sign up the user with scenarioInfo.UserContext
-      });
-}
-```
-#### Equivalent example with RecipeStep ####
 ```
 public static RecipeStep<Scenario, ScenarioInfo> WithNewUserContext() =>
   recipe =>
     recipe.Step("a new user context",
-      () => new ScenarioInfo(/* with a new user context */)
+      scenario => new ScenarioInfo(/* with a new user context */)
     );
 
 public static RecipeStep<ScenarioInfo> WithSignUp() =>
@@ -96,21 +77,33 @@ Immediately after a call to Scenario() using GivenRecipe() it would not be ideal
 A function such as this could get it created while still allowing the initial recipe step to plug in.
 
 ```
-public static RecipeStep<Scenario, ScenarioInfo> WithSetup(RecipeStep<ScenarioInfo> initialStep) =>
-  recipe =>
-    initialStep(recipe.Map(scenario => new ScenarioInfo()));
+// Allow plugging of RecipeStep<ScenarioInfo> seamlessly into recipe methods in tests
+public static partial class Recipes
+{
+  private static RecipeStep<BddPipe.Scenario, ScenarioInfo> FromNewScenarioInfo(this RecipeStep<ScenarioInfo> initialStep) =>
+    recipe =>
+      initialStep(
+        // call the initial step with a mapped input argument, not Scenario, but ScenarioInfo.
+        recipe.Map(scenario => new ScenarioInfo())
+      );
+
+  public static Pipe<ScenarioInfo> GivenRecipe(this Pipe<BddPipe.Scenario> scenario, RecipeStep<ScenarioInfo> initialStep)
+  {
+    return scenario.GivenRecipe(initialStep.FromNewScenarioInfo());
+  }
+
+  public static Pipe<ScenarioInfo> AndRecipe(this Pipe<BddPipe.Scenario> scenario, RecipeStep<ScenarioInfo> initialStep)
+  {
+    return scenario.AndRecipe(initialStep.FromNewScenarioInfo());
+  }
+}
 ```
 
-In the test the implementation would be:
+In the test the implementation would be (with the using static):
 ```				
 Scenario()
-  .GivenRecipe(WithSetup(ScenarioStepOne()))
+  .GivenRecipe(ScenarioStepOne())
   .AndRecipe(ScenarioStepTwo())
-```
-```
-Scenario: Example
-  Given scenario step one [Passed]
-	And scenario step two [Passed]
 ```
 
 ### Recipe Composition ###
