@@ -102,40 +102,19 @@ public static partial class Recipes
 
 ### Recipe Composition ###
 Just as Recipes can be used in a test method, they can also be used to make _a single Recipe function_ that is _composed of many Recipe steps_.
-Recipe composition functions can also call others.
-
-
-
-Here the Recipe `GivenSignedUpNewUser` is defined which calls Recipes `GivenNewUserContext` and `AndSignUp`.
+Recipe composition functions can also call others.  Any of these methods can plug into any of the recipe step types because of how the initial `RecipeStep<ScenarioInfo>` style step is simply invoked with the initial argument (which is already tied to the calling recipe function).
 
 ```
-public static class Recipes
+public static partial class TestRecipes
 {
-  public static Func<Scenario, Pipe<ScenarioInfo>> GivenSignedUpNewUser() =>
-    scenario =>
-      scenario
-        .GivenRecipe(GivenNewUserContext())
-        .AndRecipe(AndSignUp());
-}
-```
-### Separating Recipe steps from implementation ###
-The function can be detached from the Recipe step.
+  public static RecipeStep<ScenarioInfo> WithFirstSecondAndThird() =>
+    recipe => WithFirst()(recipe)
+      .AndRecipe(WithSecond())
+      .AndRecipe(WithThird());
 
-Consider doing this when:
-* reuse is needed for both a Given and And overload for the same setup, but the Given step might also first do something extra (like new the ScenarioInfo, then call the function with it).
-* you want to locate the raw functions somewhere else.
-* you want the function to be used in Map calls.
-
-```
-public static Func<ScenarioInfo, Task<ScenarioInfo>> SignUp() =>
-  async scenarioInfo =>
-  {
-    // sign up the user
-  };
-
-public static Func<Pipe<ScenarioInfo>, Pipe<ScenarioInfo>> AndSignUp() =>
-  pipe =>
-    pipe.And("...", SignUp());
+  public static RecipeStep<ScenarioInfo> WithFirstFour() =>
+    recipe => WithFirstSecondAndThird()(recipe)
+        .AndRecipe(WithFourth());
 }
 ```
 
