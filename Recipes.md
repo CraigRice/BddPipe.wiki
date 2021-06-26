@@ -21,13 +21,14 @@ WhenRecipe
 ThenRecipe
 ```
 Each recipe function has three overloads:
-* Recipes that implement `Func<Pipe<T>, Pipe<R>>`
+
 * Recipes that implement `RecipeStep<T, R>`
 * Recipes that implement `RecipeStep<T>` (the same as `RecipeStep<T, T>`)
+* Recipes that implement `Func<Pipe<T>, Pipe<R>>`
 
 The `RecipeStep<T, R>` and `RecipeStep<T>` overloads are for single steps that are pluggable into any of the recipe functions and are made to not be aware of the step type they will be used for. The step type is decided by the recipe function using it. This is also the best way to compose other recipe steps (of any step type) within this function as the entire set of steps can be also plugged into any step type.
 
-The `Func<Pipe<T>, Pipe<R>>` overload gives a `Pipe<T>`. This gives the function the ability to call anything that is normally available starting with the last `Pipe<T>` instance.
+The `Func<Pipe<T>, Pipe<R>>` overload gives a `Pipe<T>`. This gives the function the ability to call anything that is normally available starting with the last `Pipe<T>` instance. This is not tied to the step type of the calling function so it's up to the internal implementation to suit.
 
 ### Creating Recipe functions ###
 
@@ -74,7 +75,7 @@ public static RecipeStep<ScenarioInfo> WithSignUp() =>
 ```
 #### Creating test context without using a step ####
 Immediately after a call to Scenario() using GivenRecipe() it would not be ideal to use the given step solely to create ScenarioInfo.
-A function such as this could get it created while still allowing the initial recipe step to plug in.
+A function such as the custom `GivenRecipe` or `AndRecipe` overloads below allow for any recipe method to plug in and be given the initial `ScenarioInfo` instance.
 
 ```
 // Allow plugging of RecipeStep<ScenarioInfo> seamlessly into recipe methods in tests
@@ -99,15 +100,11 @@ public static partial class Recipes
 }
 ```
 
-In the test the implementation would be (with the using static):
-```				
-Scenario()
-  .GivenRecipe(ScenarioStepOne())
-  .AndRecipe(ScenarioStepTwo())
-```
-
 ### Recipe Composition ###
-Just as Recipes can be used in a test method, they can also be used to make _a single Recipe step_ that is _composed of other Recipe steps_.
+Just as Recipes can be used in a test method, they can also be used to make _a single Recipe function_ that is _composed of many Recipe steps_.
+Recipe composition functions can also call others.
+
+
 
 Here the Recipe `GivenSignedUpNewUser` is defined which calls Recipes `GivenNewUserContext` and `AndSignUp`.
 
