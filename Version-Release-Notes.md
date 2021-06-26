@@ -2,8 +2,8 @@
 * Recipe function overloads with `RecipeStep<T>` and `RecipeStep<T, R>` delegate arguments.
 * Exception preserves stack trace and rethrows via `ExceptionDispatchInfo` instead of the exception's `InternalPreserveStackTrace` method.
 * Add overloads to 'Given' steps to improve extensibility.
-* 'But' steps are included in recipe functions.
-* 'When' steps have recipe functions.
+* 'But' and 'When' steps are included in recipe functions.
+* Scenario() returns Pipe<Scenario> instead of Scenario and Given extensions changed to support this.
 
 ### v2.2.0
 * Map for Recipes and `Pipe<T>` runs as if part of previous step.
