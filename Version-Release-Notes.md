@@ -2,7 +2,7 @@
 * Does not block when running async steps.
 * Blocks once only on final call to Run() (only if an async step has been introduced at any time).
 * RunAsync is available to not block in async code.
-* Use ConfigureAwait(false) with every await.
+* ConfigureAwait(false) is used with every await.
 
 ### v2.3.0
 * Recipe function overloads with `RecipeStep<T>` and `RecipeStep<T, R>` delegate arguments.
