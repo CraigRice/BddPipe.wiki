@@ -1,3 +1,9 @@
+### v2.5.0
+* Support for nullable reference types: annotate with System.Diagnostics.CodeAnalysis attributes.
+* All structs readonly.
+* All exception ctors internal.
+* Fix null reference exception on WriteLogsToConsole with null StepResults (only possible with user-created scenario results).
+
 ### v2.4.0
 * Does not block when running async steps.
 * Blocks once only on final call to `Run` (only if an async step has been introduced at any time).
