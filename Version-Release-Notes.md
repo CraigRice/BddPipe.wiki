@@ -1,5 +1,5 @@
 ### v2.5.0
-* Support for nullable reference types: annotate with System.Diagnostics.CodeAnalysis attributes.
+* Support for nullable reference types: annotate with System.Diagnostics.CodeAnalysis attributes so that the flow analysis determines null-state.
 * All structs readonly.
 * All exception ctors internal.
 * Fix null reference exception on WriteLogsToConsole with null StepResults (only possible with user-created scenario results).
