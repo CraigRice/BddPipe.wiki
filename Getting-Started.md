@@ -23,6 +23,7 @@ public void Add_TwoPositiveNumbers_ValueIsCorrect()
     .Run();
 }
 ```
+Note: You can return anything from each step.
 
 > **Important: Steps must end with a call to .Run() or the result is not evaluated.**
 
