@@ -1,3 +1,6 @@
+### v2.6.0
+* Create improved `Match` and `MatchAsync` functions for `Pipe<T>`.
+
 ### v2.5.0
 * Support for nullable reference types: annotate with System.Diagnostics.CodeAnalysis attributes so that the flow analysis determines null-state.
 * All structs readonly.
