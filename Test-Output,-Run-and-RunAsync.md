@@ -1,4 +1,4 @@
-Test output is written to Console during `Run()`.  
+Test output is written to Console during `Run()` or `RunAsync()`.  
 Each step is listed after the optional Scenario title, with the step type and its outcome.
 
 Step outcomes are:
@@ -80,3 +80,31 @@ The extension can then be called from the test code in place of `Run()`.
 .RunCustom();
 ```
 
+### `Run` vs `RunAsync` ###
+
+After introducing any async steps, the steps from that point onward are all internally awaited to pass the result to the next step. The only place this doesn't happen is during a call to the synchronous `Run` which causes the code to block and evaluate the result. This approach uses the 'Thread Pool Hack' mentioned in [Stephen Cleary, (July 2015). Async Programming - Brownfield Async Development](https://docs.microsoft.com/en-us/archive/msdn-magazine/2015/july/async-programming-brownfield-async-development#the-thread-pool-hack). This may or may not matter to you and has a few disadvantages mentioned in the article.
+
+```
+public static R RunAndWait<R>(Task<R> fn) =>
+    Task.Run(() => fn)
+        .GetAwaiter()
+        .GetResult();
+```
+
+`RunAsync` returns a `Task` instead that can be awaited, or returned from a test method returning `Task` (shown below), which means nothing will block at all.
+```
+[Test]
+public Task Test()
+{
+    return Scenario()
+        // steps
+        .RunAsync();
+}
+```
+```
+[Test]
+public Task Test() =>
+    Scenario()
+        // steps
+        .RunAsync();
+```
