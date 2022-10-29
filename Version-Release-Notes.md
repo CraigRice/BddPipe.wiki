@@ -1,3 +1,6 @@
+### v2.7.0
+* Remove `BddPipe.Recipe` namespace which contained recipe functions. This is now `BddPipe`. (breaking change)
+
 ### v2.6.0
 * Create improved `Match` and `MatchAsync` functions for `Pipe<T>`.
 
