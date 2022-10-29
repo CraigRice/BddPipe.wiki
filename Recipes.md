@@ -8,10 +8,6 @@ This allows for:
 
 
 ### Example ###
-#### Add the using statement: ####
-```C#
-using BddPipe.Recipe;
-```
 #### Call the Recipe methods ####
 ```
 GivenRecipe (this is immediately after Scenario())
