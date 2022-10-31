@@ -43,14 +43,14 @@ public static RecipeStep<ScenarioInfo> ScenarioStepOne() =>
 Here are two recipes which are defined in the static class TestRecipes
 ```
 Scenario()
-  .GivenRecipe(TestRecipes.GivenNewUserContext())
-  .AndRecipe(TestRecipes.AndSignUp())
+  .GivenRecipe(TestRecipes.WithNewUserContext())
+  .AndRecipe(TestRecipes.WithSignUp())
   .When("... continue as normal ...", scenarioInfo => {})
 ```
 If `using static TestRecipes;` is used, the Recipes prefix can be dropped:
 ```
-.GivenRecipe(GivenNewUserContext())
-.AndRecipe(AndSignUp())
+.GivenRecipe(WithNewUserContext())
+.AndRecipe(WithSignUp())
 ```
 
 ### Example ###
