@@ -12,7 +12,7 @@ Each step has a title to describe it and a function that will be run.
 ```
 
 A step function:
-* Can return anything to the next step. This includes anonymous types and other functions.
+* Can return anything to the next step. This includes anonymous types, tuples and other functions.
 * Can be an Action with no return value.
 * Runs immediately.
 * Is skipped and never run if its previous step failed or was inconclusive.
