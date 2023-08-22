@@ -4,6 +4,7 @@
 
 ### Add the using statement:
 ```C#
+using BddPipe;
 using static BddPipe.Runner;
 ```
 
