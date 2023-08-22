@@ -2,14 +2,14 @@ Recipes and `Pipe<T>` have a Map function. This means the returned state of `T` 
 
 ### Map Function Signatures ###
 
-```
+```C#
 Func<T, R>
 Func<T, Task<R>>
 ```
 ### Using Map ###
 Map is called directly on an instance of `Pipe<T>` or a Recipe function.
 
-```
+```C#
 // map inline  
 
 Scenario()
