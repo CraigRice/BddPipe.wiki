@@ -31,7 +31,7 @@ The Scenario line in the test output is added when the test starts with `Scenari
 
 Supply an action  of type `Action<BddPipe.ScenarioResult>` to the Run() call to customize the test output. This also will prevent the regular output code from running. Having an empty method will therefore mute the output.
 
-```
+```C#
 .Run(scenarioResult =>
 {
 
@@ -40,7 +40,7 @@ Supply an action  of type `Action<BddPipe.ScenarioResult>` to the Run() call to 
 
 The current default console output code used by `Run()` is equivalent to the following:
 
-```
+```C#
 if (!string.IsNullOrWhiteSpace(scenarioResult.Title))
 {
   Console.WriteLine(scenarioResult.Description);
@@ -52,7 +52,7 @@ foreach (StepResult stepResult in scenarioResult.StepResults)
 }
 ```
 A method `WriteLogsToConsole` exists to perform this, which optionally takes an `Action<string>` method if you wish to handle how a line is written (or collect lines that would have been written).  The default `Action<string>` used otherwise is `Console.WriteLine`.
-```
+```C#
 .Run(scenarioResult =>
 {
    WriteLogsToConsole(scenarioResult);
@@ -63,7 +63,7 @@ Depending on the custom implementation, the test output can now be sent anywhere
 #### Custom output reuse ####
 `Run()` is an extension method on `Pipe<T>`. You can therefore make your own extension method. Ensure it still calls 
  `Run()` to evaluate the test result.
-```
+```C#
 public static class CustomOutput
 {
   public static BddPipeResult<T> RunCustom<T>(this Pipe<T> pipe) =>
@@ -75,7 +75,7 @@ public static class CustomOutput
 ```
 The extension can then be called from the test code in place of `Run()`.
 
-```
+```C#
 .And("the final step", () => { })
 .RunCustom();
 ```
@@ -86,7 +86,7 @@ It is recommended to use `Run` when all steps are synchronous, and `RunAsync` wh
 
 After introducing any async steps, the steps from that point onward are all internally awaited to pass the result to the next step. The only place this doesn't happen is during a call to the synchronous `Run` which causes the code to block and evaluate the result. This approach uses the 'Thread Pool Hack' mentioned in [Stephen Cleary, (July 2015). Async Programming - Brownfield Async Development](https://docs.microsoft.com/en-us/archive/msdn-magazine/2015/july/async-programming-brownfield-async-development#the-thread-pool-hack). This may or may not matter to you and has a few disadvantages mentioned in the article.  The following code is used to block and evaluate the result:
 
-```
+```C#
 public static R RunAndWait<R>(Task<R> fn) =>
     Task.Run(() => fn)
         .GetAwaiter()
@@ -94,7 +94,7 @@ public static R RunAndWait<R>(Task<R> fn) =>
 ```
 
 `RunAsync` returns a `Task` instead that can be awaited, or returned from a test method returning `Task` (shown below), which means nothing will block at all.
-```
+```C#
 [Test]
 public Task Test()
 {
@@ -103,7 +103,7 @@ public Task Test()
         .RunAsync();
 }
 ```
-```
+```C#
 [Test]
 public Task Test() =>
     Scenario()
