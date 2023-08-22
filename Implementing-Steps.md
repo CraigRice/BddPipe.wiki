@@ -4,7 +4,7 @@ Step methods are Given, When, Then, And, But.
 
 Each step has a title to describe it and a function that will be run.
 
-```
+```C#
 .Given("the value five", () =>
 {
     return 5;
@@ -29,7 +29,7 @@ If nothing is returned from a step because it is an Action (or Func returning Ta
 
 Actions can be used after a step without altering the type:
 
-```
+```C#
 .Given("the user name and password", () => new { UserName = "user", Password = "pass" })
 .And("the user is created", userDetails =>
 {
@@ -41,7 +41,7 @@ Actions can be used after a step without altering the type:
 
 Below the 'Then' and 'And' steps use the response instance in assert actions and don't introduce anything new:
 
-```
+```C#
 .When("GetResponse() is called", setup => setup.GetResponse())
 .Then("the response was not null", response =>
 {
@@ -59,7 +59,7 @@ A list of step functions available:
 
 #### For Given: ####
 
-```
+```C#
 Func<Unit, R>
 Func<Unit, Task<R>>
 Func<R>
@@ -74,7 +74,7 @@ Action
 
 #### For When, Then, And, But: ####
 
-```
+```C#
 Func<T, R>
 Func<T, Task<R>>
 Func<R>
