@@ -24,7 +24,7 @@ Each recipe function has three overloads:
 
 The `RecipeStep<T, R>` and `RecipeStep<T>` overloads are for single steps that are pluggable into any of the recipe functions and are made to not be aware of the step type they will be used for. The step type is decided by the recipe function using it. This is also the best way to compose other recipe steps (of any step type) within this function as the entire set of steps can be also plugged into any step type.
 
-The `Func<Pipe<T>, Pipe<R>>` overload gives a `Pipe<T>`. This gives the function the ability to call anything that is normally available starting with the last `Pipe<T>` instance. This is not tied to the step type of the calling function so it's up to the internal implementation to suit.
+The `Func<Pipe<T>, Pipe<R>>` overload returns a `Pipe<>`. This gives the function the ability to call anything that is normally available starting with the last `Pipe<>` instance. This is not tied to the step type of the calling function so it's up to the internal implementation to suit.
 
 ### Creating Recipe functions ###
 
