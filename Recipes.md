@@ -30,7 +30,7 @@ The `Func<Pipe<T>, Pipe<R>>` overload returns a `Pipe<>`. This gives the functio
 
 If running steps to setup the test, you could have many of the following kind of steps that
 have a test setup context (in this example named ScenarioInfo):
-```
+```C#
 public static RecipeStep<ScenarioInfo> ScenarioStepOne() =>
   recipe =>
     recipe.Step("scenario step one", scenarioInfo =>
@@ -41,20 +41,20 @@ public static RecipeStep<ScenarioInfo> ScenarioStepOne() =>
 ```
 #### Add a using static for Recipes: ####
 Here are two recipes which are defined in the static class TestRecipes
-```
+```C#
 Scenario()
   .GivenRecipe(TestRecipes.WithNewUserContext())
   .AndRecipe(TestRecipes.WithSignUp())
   .When("... continue as normal ...", scenarioInfo => {})
 ```
 If `using static TestRecipes;` is used, the Recipes prefix can be dropped:
-```
+```C#
 .GivenRecipe(WithNewUserContext())
 .AndRecipe(WithSignUp())
 ```
 
 ### Example ###
-```
+```C#
 public static RecipeStep<Scenario, ScenarioInfo> WithNewUserContext() =>
   recipe =>
     recipe.Step("a new user context",
@@ -75,7 +75,7 @@ Immediately after a call to Scenario() using GivenRecipe() it would not be ideal
 
 A function such as the custom `GivenRecipe` or `AndRecipe` overloads below allow for any recipe method to plug in and be given the initial `ScenarioInfo` instance. They do not come with the library so would need to be copied into a project that requires it.
 
-```
+```C#
 // Allow plugging of RecipeStep<ScenarioInfo> seamlessly into recipe methods in tests
 public static partial class Recipes
 {
@@ -102,7 +102,7 @@ public static partial class Recipes
 Just as Recipes can be used in a test method, they can also be used to make _a single Recipe function_ that is _composed of many Recipe steps_.
 Recipe composition functions can also call others.  Any of these methods can plug into any of the recipe step types because of how the initial `RecipeStep<ScenarioInfo>` style step is simply invoked with the initial argument (which is already tied to the calling recipe function).
 
-```
+```C#
 public static partial class TestRecipes
 {
   public static RecipeStep<ScenarioInfo> WithFirstSecondAndThird() =>
@@ -119,8 +119,18 @@ public static partial class TestRecipes
 ### Recipe parameters ###
 Recipes can have parameters - they are just methods that produce a recipe function. The test can provide the Recipe with extra data or alterations to internal setup (via delegates) to make the step have a dynamic behaviour.
 
-### Example API Integration Test ###
+```C#
+.AndRecipe(WithMemberPinHistoryAdd(modifier: (info, record) => new MemberPinHistoryAdd(
+    record.MemberId,
+    record.MemberIdAddedBy,
+    atDate: record.AtDate,
+    years: 5,
+    createdDateUtc: record.CreatedDateUtc.AddDays(1)
+)))
 ```
+
+### Example API Integration Test ###
+```C#
 [Test]
 public void Login_CorrectUserNameInvalidPassword_Error()
 {
@@ -148,7 +158,7 @@ public void Login_CorrectUserNameInvalidPassword_Error()
 ### Require ###
 If you wish to ensure steps are not called out of order, one approach is via Require.
 
-```
+```C#
   public static Func<Pipe<ScenarioInfo>, Pipe<ScenarioInfo>> AndSignUpVerified() =>
     pipe =>
       pipe.And("user sign up verification code is verified", async scenarioInfo =>
@@ -157,7 +167,7 @@ If you wish to ensure steps are not called out of order, one approach is via Req
         // ... there must be at least one signup in the scenario info to proceed ..
 
 ```
-```
+```C#
 public static void Require(Func<bool> predicate, [CallerMemberName] string caller = null)
 {
   if (!predicate()) { Assert.Inconclusive($"Pre-requisite expected for {caller ?? "test setup"}"); }
@@ -168,7 +178,7 @@ public static void Require(Func<bool> predicate, [CallerMemberName] string calle
 
 1. Recipes that take implement the `RecipeStep<T>` or `RecipeStep<T, R>` delegate.
 
-```
+```C#
   Pipe<R> GivenRecipe<R>(RecipeStep<Unit, R> recipeStepFunc)
   Pipe<R> GivenRecipe<R>(this Scenario scenario, RecipeStep<Scenario, R> recipeStepFunc)
   Pipe<R> AndRecipe<T, R>(this Pipe<T> pipe, RecipeStep<T, R> recipeStepFunc)
@@ -181,7 +191,7 @@ public static void Require(Func<bool> predicate, [CallerMemberName] string calle
 
 2. Recipes that take a function where the `Pipe<>` is both passed and expected as a result.
 
-```
+```C#
   Pipe<R> GivenRecipe<R>(this Scenario scenario, Func<Scenario, Pipe<R>> recipeFunction)
   Pipe<R> AndRecipe<T, R>(this Pipe<T> pipe,  Func<Pipe<T>, Pipe<R>> recipeFunction)
   Pipe<R> ThenRecipe<T, R>(this Pipe<T> pipe, Func<Pipe<T>, Pipe<R>> recipeFunction)
