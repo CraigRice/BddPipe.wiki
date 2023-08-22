@@ -70,8 +70,10 @@ public static RecipeStep<ScenarioInfo> WithSignUp() =>
 
 ```
 #### Creating test context without using up a step solely for that purpose ####
-Immediately after a call to Scenario() using GivenRecipe() it would not be ideal to use the given step solely to create ScenarioInfo.
-A function such as the custom `GivenRecipe` or `AndRecipe` overloads below allow for any recipe method to plug in and be given the initial `ScenarioInfo` instance.
+
+Immediately after a call to Scenario() using GivenRecipe() it would not be ideal to use the given step solely to create ScenarioInfo. If that was the case then all the given steps would read something like "Given a new instance of scenario info is created".  It is better to have something meaningful happen in the Given step and create the instance behind the scenes.
+
+A function such as the custom `GivenRecipe` or `AndRecipe` overloads below allow for any recipe method to plug in and be given the initial `ScenarioInfo` instance. They do not come with the library so would need to be copied into a project that requires it.
 
 ```
 // Allow plugging of RecipeStep<ScenarioInfo> seamlessly into recipe methods in tests
