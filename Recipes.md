@@ -117,16 +117,20 @@ public static partial class TestRecipes
 ```
 
 ### Recipe parameters ###
-Recipes can have parameters - they are just methods that produce a recipe function. The test can provide the Recipe with extra data or alterations to internal setup (via delegates) to make the step have a dynamic behaviour.
+Recipes can have parameters - they are just methods that produce a recipe function. 
+The test can provide the Recipe with custom step titles, extra data or alterations to internal setup (via delegates) to make the step have a dynamic behaviour.
 
 ```C#
-.AndRecipe(WithMemberPinHistoryAdd(modifier: (info, record) => new MemberPinHistoryAdd(
-    record.MemberId,
-    record.MemberIdAddedBy,
-    atDate: record.AtDate,
-    years: 5,
-    createdDateUtc: record.CreatedDateUtc.AddDays(1)
-)))
+.AndRecipe(WithMemberPinHistoryAdd(
+    title: "a five year member pin is created",
+    modifier: (scenarioInfo, record) => new MemberPinHistoryAdd(
+        memberId: record.MemberId,
+        addedBy: record.MemberIdAddedBy,
+        atDate: record.AtDate,
+        years: 5,
+        createdDateUtc: record.CreatedDateUtc.AddDays(1)
+    )
+))
 ```
 
 ### Example API Integration Test ###
@@ -176,24 +180,27 @@ public static void Require(Func<bool> predicate, [CallerMemberName] string calle
 
 ### List of Recipe functions ###
 
-1. Recipes that take implement the `RecipeStep<T>` or `RecipeStep<T, R>` delegate.
+1. Recipes that require a `RecipeStep<T>` or `RecipeStep<T, R>` delegate.
 
 ```C#
   Pipe<R> GivenRecipe<R>(RecipeStep<Unit, R> recipeStepFunc)
   Pipe<R> GivenRecipe<R>(this Scenario scenario, RecipeStep<Scenario, R> recipeStepFunc)
   Pipe<R> AndRecipe<T, R>(this Pipe<T> pipe, RecipeStep<T, R> recipeStepFunc)
   Pipe<T> AndRecipe<T>(this Pipe<T> pipe, RecipeStep<T> recipeStepFunc)
+  Pipe<R> WhenRecipe<T, R>(this Pipe<T> pipe, RecipeStep<T, R> recipeStepFunc)
+  Pipe<T> WhenRecipe<T>(this Pipe<T> pipe, RecipeStep<T> recipeStepFunc)
   Pipe<R> ButRecipe<T, R>(this Pipe<T> pipe, RecipeStep<T, R> recipeStepFunc)
   Pipe<T> ButRecipe<T>(this Pipe<T> pipe, RecipeStep<T> recipeStepFunc)
   Pipe<R> ThenRecipe<T, R>(this Pipe<T> pipe, RecipeStep<T, R> recipeStepFunc)
   Pipe<T> ThenRecipe<T>(this Pipe<T> pipe, RecipeStep<T> recipeStepFunc)
 ```
 
-2. Recipes that take a function where the `Pipe<>` is both passed and expected as a result.
+2. Recipes that require a function where the `Pipe<>` is both passed and expected as a result.
 
 ```C#
   Pipe<R> GivenRecipe<R>(this Scenario scenario, Func<Scenario, Pipe<R>> recipeFunction)
   Pipe<R> AndRecipe<T, R>(this Pipe<T> pipe,  Func<Pipe<T>, Pipe<R>> recipeFunction)
+  Pipe<R> WhenRecipe<T, R>(this Pipe<T> pipe,  Func<Pipe<T>, Pipe<R>> recipeFunction)
   Pipe<R> ThenRecipe<T, R>(this Pipe<T> pipe, Func<Pipe<T>, Pipe<R>> recipeFunction)
   Pipe<R> ButRecipe<T, R>(this Pipe<T> pipe, Func<Pipe<T>, Pipe<R>> recipeFunction)
 ```
