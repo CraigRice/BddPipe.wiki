@@ -52,10 +52,22 @@ Below the 'Then' and 'And' steps use the response instance in assert actions and
     Assert.IsTrue(response.Successful);
 })
 ```
+#### Returning multiple data elements to a following step ####
+When you need to return multiple items a tuple is often a good choice. This avoids special result classes and is more concise than anonymous types:
 
-A list of step functions available:
+`return (result, setup);`
+
+The tuple items can be deconstructed in the following step. Here 'context' is the tuple instance:
+```C#
+.Then("the result matches the created record", context =>
+{
+    var (result, setup) = context;
+    // verify ...
+})
+```
 
 ### Step Function Signatures ###
+A list of step functions available:
 
 #### For Given: ####
 
