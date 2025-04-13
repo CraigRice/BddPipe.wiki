@@ -1,3 +1,6 @@
+### v2.8.0
+* Improve output for intentionally null, empty or whitespace Scenario titles.
+
 ### v2.7.0
 * Remove `BddPipe.Recipe` namespace which contained recipe functions. This is now `BddPipe`. (breaking change)
 
